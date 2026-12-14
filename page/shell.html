@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f9e9df">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__HASH__'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Монитор · Подборка новостей</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2b89e'/%3E%3Cpath d='M5 8h6v16H5zm8 0h6v16h-6zm8 0h6v16h-6z' fill='%23222121'/%3E%3C/svg%3E">
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="identity"><svg width="32" height="32" viewBox="0 0 33 32" aria-hidden="true"><path fill="#d46f46" d="M1 3h7v26H1z"/><path fill="currentColor" d="M11 3h7v26h-7zM20 5l6.5-2L33 27l-6.5 2z"/></svg>Монитор</div><span class="by">Отраслевые новости</span>
+ <div class="grow"></div>
+ <button class="ghost" id="saves" data-action="files" aria-label="Подборки"><i data-icon="folder"></i><span>Подборки</span></button>
+ <button class="icon" title="Как пользоваться" aria-label="Как пользоваться" data-action="help"><i data-icon="help"></i></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap mast">
+ <div class="drawing" aria-hidden="true" id="illustration"><!--ART--></div>
+ <div class="mastin">
+ <div class="eyebrow">Отрасль</div>
+ <div class="subject"><h1><button id="industry" data-action="topics"><span id="subjectTitle">Автопром</span><i data-icon="down"></i></button></h1>
+ <button id="words" data-action="keywords" aria-label="Настроить ключевые слова" title="Ключевые слова"><i data-icon="sliders"></i></button></div>
+ <div class="readmode"><button class="control" id="aiMode" role="switch" aria-checked="false" data-action="aiMode">Читает ИИ</button><span id="modeText">По ключевым словам</span></div>
+ <div id="topicEditor" hidden><label for="meaning">Описание темы</label><textarea id="meaning" rows="2" maxlength="1800"></textarea><button class="link" data-action="applyTopic">Применить</button></div><div class="tools">
+ <button class="control" data-action="sources"><i data-icon="layers"></i><span id="sourceLabel">Все издания</span><i data-icon="down"></i></button>
+ <button class="control" data-action="period"><i data-icon="clock"></i><span id="periodLabel">За 24 часа</span><i data-icon="down"></i></button>
+ <button class="primary" data-action="collect" id="collect"><i data-icon="refresh"></i>Собрать новости</button>
+ </div>
+ </div>
+</div></section>
+<div class="wrap main">
+ <section id="progress" hidden aria-live="polite"></section>
+ <div id="view"><div id="stale" hidden class="message" role="status"></div>
+  <div class="feedtop"><h2 class="views"><button data-action="news" aria-pressed="true">Новости</button><span aria-hidden="true">/</span><button data-action="events" title="Сгруппировать с помощью ИИ" aria-pressed="false">События</button> <span id="count">0</span></h2>
+   <button id="clearFeed" class="ghost" data-action="clearFeed" title="Очистить ленту" aria-label="Очистить ленту"><i data-icon="erase"></i><span>Очистить</span></button>
+   <div class="grow"></div>
+   <button class="icon" data-action="search" id="showSearch" title="Поиск по ленте" aria-label="Поиск по ленте"><i data-icon="search"></i></button>
+   <button id="sort" class="ghost" data-action="sort"><i data-icon="sort"></i><span id="sortLabel">Сначала новые</span><i data-icon="down"></i></button>
+   <button id="word" class="secondary" data-action="word" title="Скачать в Word" aria-label="Скачать в Word"><i data-icon="word"></i><span>Скачать в Word</span></button>
+   <button class="brainButton" id="brains" data-action="brain"><i data-icon="brain"></i>Мозги</button>
+  </div>
+  <div class="searchbox" hidden id="searchBox"><i data-icon="search"></i><input id="query" placeholder="Поиск по заголовкам и текстам" autocomplete="off" aria-label="Строка поиска"><button class="icon" data-action="closeSearch" aria-label="Закрыть поиск"><i data-icon="x"></i></button></div>
+  <div id="context"></div>
+  <div id="filters"></div>
+  <div id="askBar" hidden><textarea rows="1" maxlength="1600" id="question" aria-label="Вопрос по подборке" placeholder="Задать вопрос по подборке…"></textarea><button data-action="ask" aria-label="Отправить вопрос" title="Отправить вопрос">↑</button></div>
+ <div id="taskStatus" role="status" hidden></div><section id="digest" hidden></section>
+  <div class="reading"><section id="news" aria-label="Публикации"></section><aside id="answerPanel" aria-label="Ответ по подборке" hidden></aside></div>
+ </div>
+ <footer>
+  <div class="credits"><a href="https://arg.tools/" rel="noopener noreferrer" target="_blank" id="toolsCredit">ARG Tools<i data-icon="open"></i></a><span>Артём Марков</span></div>
+  <div class="contact">По вопросам <a href="https://t.me/kartbllansh" target="_blank" rel="noopener noreferrer" id="contactLink">@kartbllansh<i data-icon="open"></i></a></div>
+  <div class="footnotes"><span>Время по Москве</span><button class="link" data-action="help">Как это работает</button><button class="icon" data-action="future" title="Что дальше?" aria-label="Что дальше?"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 16c2-7 6-12 13-13 0 7-5 12-12 14l-2-2Zm0-5-4 1-2 4 5-1m6 2-1 5 4-2 1-5M6 18l-3 3"/><circle cx="16" cy="8" r="2"/></svg></button></div>
+ </footer>
+</div></main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fileOpen" accept=".json,application/json" hidden>
+<script>
+/*SCRIPTS*/
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const read=async n=>(await fs.readFile(new URL('./page/'+n,import.meta.url),'utf8')).replace(/\r\n/g,'\n');
+const parts=['legacy','base','collect','render','panels','zip','word','analysis-ui','actions'];
+const [bridge,shell,fonts,css,extra,car,example,art]=await Promise.all(['bridge.js','shell.html','fonts.css','style.css','monitor.css','car.svg','example.json','arts.json'].map(read));
+const body=(await Promise.all(parts.map(n=>read(n+'.js')))).join('\n').replace('/*EXAMPLE*/[]',()=>example).replace('/*ARTS*/{}',()=>art);
+const code='\n'+bridge+'\nasync function mount(){const stored=await bridge("load",{});for(const [k,v] of Object.entries(stored))stateStore[k]=JSON.parse(v);\n'+body+'\n}\nmount().catch(e=>{document.querySelector("#progress").hidden=false;document.querySelector("#progress").textContent="Не удалось открыть подборку. "+e.message});\n';
+const hash=createHash('sha256').update(code).digest('base64');
+const html=shell.replace('__HASH__','sha256-'+hash).replace('/*FONTS*/',()=>fonts).replace('/*CSS*/',()=>css+'\n'+extra).replace('<!--ART-->',()=>car).replace(/(<script>)[\s\S]*?(<\/script>)/,(_,start,end)=>start+code+end);
+await fs.writeFile(new URL('./page.json',import.meta.url),JSON.stringify(html));
